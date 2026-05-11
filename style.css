@@ -1,0 +1,719 @@
+/* =====================================================
+   KICORA – style.css (CLEAN VERSION 1:1)
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&display=swap');
+
+:root {
+    --color-purple:       #605DEC;
+    --color-purple-light: #7C4DFF; /* Sign In Color */
+    --color-blue-dark:    #0D1B3E;
+    --color-blue-mid:     #2A5FFF;
+    --color-white:        #FFFFFF;
+    --color-text-dark:    #0D1B3E;
+    --color-text-muted:   #A0A0C0;
+    --font-base:          'Plus Jakarta Sans', sans-serif;
+    --fs-headline:        clamp(40px, 5.5vw, 68px);
+    --radius-md:          12px;
+    --font-auth:          'Nunito Sans', sans-serif;
+}
+
+/* ── 1. Reset ── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-base);
+    background-color: #FFFFFF;
+    color: var(--color-text-dark);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* ── 2. Hero-Section ── */
+.Hero-Section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh; /* Mengikuti kemauan user untuk tinggi layar */
+    background: #FFFFFF;
+    overflow: hidden;
+}
+
+.hero-bg-image {
+    position: absolute;
+    top: 60%;                  /* Diturunkan agar lebih menyatu ke bawah */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95%;
+    max-width: 1200px;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.20;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: multiply;
+}
+
+/* ── 3. Top-Banner ── */
+.Top-Banner {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color-purple);
+    padding: 8px 20px;          /* Lebih tipis agar Navbar naik */
+    width: 100%;
+}
+
+.Top-Banner__text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-white);
+}
+
+.Top-Banner__close {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* ── 4. Navbar (1:1 Specs) ── */
+.Navbar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    height: 60px;               /* Lebih pendek agar lebih naik */
+    padding: 0 30px;
+}
+
+.Navbar__logo-img {
+    height: 30px;               /* Dibuat lebih kecil sedikit agar elegan */
+    width: auto;
+    display: block;
+}
+
+.Navbar__auth {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.Navbar__link {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-purple);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.Navbar__link:hover {
+    color: var(--color-purple-light);
+    transform: translateY(-1px);
+}
+
+.Navbar__link:active {
+    transform: translateY(0) scale(0.95);
+}
+
+.Navbar__btn-signin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-white);
+    background-color: var(--color-purple-light);
+    padding: 10px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(124, 77, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.Navbar__btn-signin:hover {
+    background-color: var(--color-purple);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 77, 255, 0.3);
+}
+
+.Navbar__btn-signin:active {
+    transform: translateY(0) scale(0.96);
+}
+
+.Navbar__user {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.Navbar__link-alt {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-purple);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.Navbar__link-alt:hover {
+    opacity: 0.7;
+}
+
+.Navbar__profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.Navbar__profile:hover {
+    transform: scale(1.1);
+}
+
+/* ── 5. Hero-Headline ── */
+.Hero-Headline-Wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 100px;        /* Memberi dorongan agar headline turun */
+    padding-bottom: 40px;      /* Dikurangi agar tidak terlalu jauh dari form */
+}
+
+.Hero-Headline {
+    text-align: center;
+    z-index: 5;
+}
+
+.Hero-Headline__title {
+    font-size: var(--fs-headline);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2.5px;
+    background: linear-gradient(135deg, #0F4C81 0%, #2A5FFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── 6. Booking-Form (Floating) ── */
+.Booking-Form {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: stretch;
+    width: calc(100% - 60px);
+    max-width: 1100px;
+    margin: 0 auto 240px;          /* Dinaikkan agar sejajar sikut orang background */
+    background: var(--color-white);
+    border: 1.5px solid #CB77CC;
+    border-radius: 12px;
+    overflow: visible;
+    box-shadow: 0 20px 50px rgba(13, 27, 62, 0.08);
+}
+
+.Booking-Form__field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.Booking-Form__field:hover {
+    background-color: rgba(203, 119, 204, 0.05);
+    transform: translateY(-2px);
+}
+
+.Booking-Form__field:active {
+    transform: translateY(0) scale(0.98);
+    background-color: rgba(203, 119, 204, 0.1);
+}
+
+/* Garis bawah animasi saat hover */
+.Booking-Form__field::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #CB77CC;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.Booking-Form__field:hover::after {
+    width: 80%;
+}
+
+.Booking-Form__icon {
+    display: flex;
+    align-items: center;
+}
+
+.Booking-Form__icon svg * {
+    stroke: #CB77CC;
+}
+
+.Booking-Form__input {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(203, 119, 204, 0.8588);
+    border: none;
+    outline: none;
+    background: transparent;
+    appearance: none; /* Hide default select arrow */
+    -webkit-appearance: none;
+    cursor: pointer;
+}
+
+/* Hide default icons for date and time inputs */
+.Booking-Form__input::-webkit-calendar-picker-indicator {
+    display: none;
+    -webkit-appearance: none;
+}
+
+.Booking-Form__input::placeholder {
+    color: rgba(203, 119, 204, 0.4); /* Lighter version for placeholder */
+}
+
+/* --- Dropdown Shared Styles --- */
+.FieldPicker-Modal {
+    display: none;
+    position: absolute;
+    top: -1.5px;
+    left: -1.5px;
+    width: calc(100% + 3px);
+    min-width: 280px;
+    background: white;
+    border-radius: 12px;
+    border: 1.5px solid #7C4DFF;
+    box-shadow: 0 10px 40px rgba(124, 77, 255, 0.2);
+    z-index: 1000;
+    overflow: hidden;
+    font-family: var(--font-base);
+    animation: dropdownReveal 0.2s ease-out;
+}
+
+/* Specific for Time Picker to be wider if needed */
+#tp-modal { min-width: 300px; }
+#dp-modal { min-width: 300px; }
+
+@keyframes dropdownReveal {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.FieldPicker-Header {
+    background: #7C4DFF;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.FieldPicker-Item {
+    padding: 14px 24px;
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.FieldPicker-Item:hover {
+    background: #F8F7FF;
+    color: #7C4DFF;
+    font-weight: 600;
+}
+
+/* --- Time Picker Grid --- */
+.TimePicker-Grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 20px;
+}
+
+.TimePicker-Slot {
+    padding: 12px 5px;
+    border: 1px solid #EEE;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.TimePicker-Slot.occupied {
+    background: #F5F5F5;
+    color: #CCC;
+    cursor: not-allowed;
+    border-color: #EEE;
+}
+
+.TimePicker-Slot.available:hover {
+    border-color: #7C4DFF;
+    color: #7C4DFF;
+    background: #F8F7FF;
+}
+
+.TimePicker-Slot.selected {
+    background: #7C4DFF;
+    color: white;
+    border-color: #7C4DFF;
+}
+
+/* --- Date Picker Calendar --- */
+.DatePicker-Month {
+    text-align: center;
+    padding: 15px;
+    font-weight: 700;
+    color: #333;
+    border-bottom: 1px solid #F0F0F0;
+}
+
+.DatePicker-Days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    padding: 15px;
+}
+
+.DatePicker-Day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.DatePicker-Day:hover {
+    background: #F8F7FF;
+    color: #7C4DFF;
+}
+
+.DatePicker-Day.selected {
+    background: #7C4DFF;
+    color: white;
+}
+
+.Booking-Form__divider {
+    width: 1px;
+    background-color: #EEE;
+    align-self: stretch;
+}
+
+.Booking-Form__btn-search {
+    background: var(--color-purple);
+    color: white;
+    padding: 0 40px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.Booking-Form__btn-search:hover {
+    background-color: var(--color-purple-light);
+    box-shadow: inset 0 0 100px rgba(255,255,255,0.1);
+}
+
+.Booking-Form__btn-search:active {
+    transform: scale(0.98);
+}
+
+/* ── 6.1 Hero-Scroll-Hint ── */
+.Hero-Scroll-Hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: -120px; /* Tarik ke atas agar lebih dekat dengan form */
+    margin-bottom: 60px;
+    z-index: 10;
+}
+
+.Hero-Scroll-Hint__text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.Hero-Scroll-Hint__arrow {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* ── 7. Responsif ── */
+@media (max-width: 900px) {
+    .Booking-Form {
+        flex-direction: column;
+        width: calc(100% - 40px);
+    }
+    .Booking-Form__divider { display: none; }
+    .Booking-Form__btn-search { padding: 15px 0; }
+}
+
+/* ── 8. Auth Modal (Sign In) ── */
+.AuthModal-Overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 2000;
+}
+
+.AuthModal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 500px;
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+    z-index: 2001;
+    font-family: var(--font-auth);
+}
+
+.AuthModal__close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+}
+
+.AuthModal__title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #5C6370;
+    margin-bottom: 10px;
+}
+
+.AuthModal__subtitle {
+    font-size: 14px;
+    color: #8D99AE;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.AuthModal__form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.AuthModal__input {
+    padding: 14px 18px;
+    border: 1px solid #D1D9E6;
+    border-radius: 6px;
+    font-size: 16px;
+    color: #333;
+    outline: none;
+}
+
+.AuthModal__input::placeholder {
+    color: #B0B7C3;
+}
+
+.AuthModal__input:focus {
+    border-color: #7C4DFF;
+}
+
+.AuthModal__btn-submit {
+    background: #605DEC;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(96, 93, 236, 0.2);
+    transition: all 0.3s ease;
+}
+
+.AuthModal__btn-submit:hover {
+    background: #7C4DFF;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(124, 77, 255, 0.3);
+}
+
+.AuthModal__btn-submit:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.AuthModal__checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 5px 0;
+}
+
+.AuthModal__checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #8D99AE;
+    cursor: pointer;
+}
+
+.AuthModal__checkbox-label a {
+    color: #605DEC;
+    text-decoration: none;
+}
+
+.AuthModal__checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* ── 9. Results Section ── */
+.hidden {
+    display: none !important;
+}
+
+.Results-Section {
+    padding: 60px 20px;
+    background-color: #F9F9FB;
+}
+
+.Container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.Results-Title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--color-blue-dark);
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.Results-Grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.Field-Card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.Field-Card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+.Field-Card__image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.Field-Card__content {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.Field-Card__name {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-purple);
+}
+
+.Field-Card__location {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+.Field-Card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.Field-Card__price {
+    font-weight: 700;
+    color: var(--color-purple);
+    font-size: 16px;
+}
+
+.Field-Card__btn {
+    background: var(--color-purple);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.Field-Card__btn:hover {
+    background: var(--color-purple-light);
+}
+
+@media (max-width: 768px) {
+    .Results-Grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .Results-Title {
+        font-size: 24px;
+        text-align: center;
+    }
+}

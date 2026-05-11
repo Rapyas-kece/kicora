@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kicora - Book Your Futsal Court</title>
+    <meta name="description" content="Kicora – Platform booking lapangan futsal terbaik. Pesan lapangan favoritmu sekarang dengan mudah dan cepat.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+
+    <!-- Layer: Hero-Section (Parent Utama 1280x720) -->
+    <section class="Hero-Section">
+
+        <!-- Dekoratif: background pemain futsal -->
+        <img src="assets/ChatGPT_Image_11_Mei_2026__07.27.04-removebg-preview.png" alt="" class="hero-bg-image" aria-hidden="true">
+
+        <!-- Layer: Top-Banner -->
+        <div class="Top-Banner">
+            <p class="Top-Banner__text">Book your futsal court now and start the game!</p>
+            <button class="Top-Banner__close" aria-label="Tutup banner">&#10005;</button>
+        </div>
+
+        <!-- Layer: Navbar (Height 70px) -->
+        <nav class="Navbar">
+            <a href="/" class="Navbar__logo">
+                <img src="assets/Kicora.png" alt="Kicora" class="Navbar__logo-img">
+            </a>
+            <div class="Navbar__auth" id="nav-auth">
+                <a href="#" class="Navbar__link" id="btn-signup">Sign Up</a>
+                <a href="#" class="Navbar__btn-signin">Sign In</a>
+            </div>
+            <!-- User Navigation (Shown after search) -->
+            <div class="Navbar__user hidden" id="nav-user">
+                <a href="#" class="Navbar__link-alt">How to Make Reservation</a>
+                <a href="#" class="Navbar__link-alt">History</a>
+                <div class="Navbar__profile">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="11" stroke="#605DEC" stroke-width="1.5"/>
+                        <path d="M12 11C13.6569 11 15 9.65685 15 8C15 6.34315 13.6569 5 12 5C10.3431 5 9 6.34315 9 8C9 9.65685 10.3431 11 12 11Z" stroke="#605DEC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 18.5C18 16.567 15.3137 15 12 15C8.68629 15 6 16.567 6 18.5" stroke="#605DEC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Layer: Hero-Headline (Centered) -->
+        <div class="Hero-Headline-Wrapper">
+            <div class="Hero-Headline">
+                <h1 class="Hero-Headline__title">
+                    Your Game Starts<br>
+                    <span class="Hero-Headline__accent">With One Click</span>
+                </h1>
+            </div>
+        </div>
+
+        <!-- Layer: Booking-Form (Floating Bar) -->
+        <form class="Booking-Form" action="#" method="GET">
+
+            <!-- Frame 78 – Select Field -->
+            <div class="Booking-Form__field" id="Frame-78">
+                <span class="Booking-Form__icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="5" width="20" height="14" rx="2" stroke="#605DEC" stroke-width="1.8"/>
+                        <circle cx="12" cy="12" r="3" stroke="#605DEC" stroke-width="1.8"/>
+                        <line x1="12" y1="5" x2="12" y2="19" stroke="#605DEC" stroke-width="1.8"/>
+                    </svg>
+                </span>
+                <select class="Booking-Form__input" id="select-field" name="field" required>
+                    <option value="" disabled selected>Select Field</option>
+                    <option value="lapangan-a">Lapangan A</option>
+                    <option value="lapangan-b">Lapangan B</option>
+                </select>
+            </div>
+
+            <div class="Booking-Form__divider" aria-hidden="true"></div>
+
+            <!-- Frame 73 – Date -->
+            <div class="Booking-Form__field" id="Frame-73">
+                <span class="Booking-Form__icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="4" width="18" height="17" rx="2" stroke="#605DEC" stroke-width="1.8"/>
+                        <line x1="3" y1="9" x2="21" y2="9" stroke="#605DEC" stroke-width="1.8"/>
+                    </svg>
+                </span>
+                <input class="Booking-Form__input" type="date" id="booking-date" name="date" required>
+            </div>
+
+            <div class="Booking-Form__divider" aria-hidden="true"></div>
+
+            <!-- Frame 68 – Time -->
+            <div class="Booking-Form__field" id="Frame-68">
+                <span class="Booking-Form__icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="12" cy="12" r="9" stroke="#605DEC" stroke-width="1.8"/>
+                        <polyline points="12 7 12 12 15.5 15.5" stroke="#605DEC" stroke-width="1.8"/>
+                    </svg>
+                </span>
+                <input class="Booking-Form__input" type="text" id="booking-time" name="time" placeholder="-- : --" readonly required>
+            </div>
+
+            <!-- Search Button -->
+            <button class="Booking-Form__btn-search" type="submit" id="btn-search">
+                Search
+            </button>
+
+        </form>
+
+        <div class="Hero-Scroll-Hint hidden">
+            <p class="Hero-Scroll-Hint__text">Swipe down to see a picture of the field</p>
+            <div class="Hero-Scroll-Hint__arrow">
+                <svg width="24" height="40" viewBox="0 0 24 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 0V38M12 38L6 32M12 38L18 32" stroke="#A0A0C0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+        </div>
+
+    </section>
+    <!-- Results Section -->
+    <section id="results-section" class="Results-Section hidden">
+        <div class="Container">
+            <h2 class="Results-Title">Book your favorite futsal court here!</h2>
+            <div class="Results-Grid">
+                <!-- Field 1 -->
+                <div class="Field-Card">
+                    <img src="assets/field-1.png" alt="Field 1" class="Field-Card__image">
+                    <div class="Field-Card__content">
+                        <h3 class="Field-Card__name">Field 1</h3>
+                        <div class="Field-Card__location">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Pedurungan</span>
+                        </div>
+                        <div class="Field-Card__footer">
+                            <span class="Field-Card__price">Rp. 80.000/ Jam</span>
+                            <button class="Field-Card__btn">Field Facilities</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Field 2 -->
+                <div class="Field-Card">
+                    <img src="assets/field-2.png" alt="Field 2" class="Field-Card__image">
+                    <div class="Field-Card__content">
+                        <h3 class="Field-Card__name">Field 2</h3>
+                        <div class="Field-Card__location">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Pedurungan</span>
+                        </div>
+                        <div class="Field-Card__footer">
+                            <span class="Field-Card__price">Rp. 100.000/ Jam</span>
+                            <button class="Field-Card__btn">Field Facilities</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Field 3 -->
+                <div class="Field-Card">
+                    <img src="assets/field-1.png" alt="Field 3" class="Field-Card__image">
+                    <div class="Field-Card__content">
+                        <h3 class="Field-Card__name">Field 3</h3>
+                        <div class="Field-Card__location">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Manunggal Jati</span>
+                        </div>
+                        <div class="Field-Card__footer">
+                            <span class="Field-Card__price">Rp. 80.000/ Jam</span>
+                            <button class="Field-Card__btn">Field Facilities</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Field 4 -->
+                <div class="Field-Card">
+                    <img src="assets/field-2.png" alt="Field 4" class="Field-Card__image">
+                    <div class="Field-Card__content">
+                        <h3 class="Field-Card__name">Field 4</h3>
+                        <div class="Field-Card__location">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            <span>Manunggal Jati</span>
+                        </div>
+                        <div class="Field-Card__footer">
+                            <span class="Field-Card__price">Rp. 100.000/ Jam</span>
+                            <button class="Field-Card__btn">Field Facilities</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Time Picker Modal -->
+    <div class="TimePicker-Overlay" id="tp-overlay"></div>
+    <div class="TimePicker-Modal" id="tp-modal">
+        <div class="TimePicker-Header">Time</div>
+        <div class="TimePicker-Grid" id="tp-grid">
+            <!-- Slots will be populated by JS or hardcoded for now -->
+            <div class="TimePicker-Slot occupied">07.00</div>
+            <div class="TimePicker-Slot available">08.00</div>
+            <div class="TimePicker-Slot available">09.00</div>
+            <div class="TimePicker-Slot occupied">10.00</div>
+            <div class="TimePicker-Slot occupied">11.00</div>
+            <div class="TimePicker-Slot available">12.00</div>
+            <div class="TimePicker-Slot available">13.00</div>
+            <div class="TimePicker-Slot available">14.00</div>
+            <div class="TimePicker-Slot available">15.00</div>
+            <div class="TimePicker-Slot occupied">16.00</div>
+            <div class="TimePicker-Slot occupied">17.00</div>
+            <div class="TimePicker-Slot available">18.00</div>
+        </div>
+        <div class="TimePicker-Footer">
+            <button type="button" class="TimePicker-BtnDone" id="tp-done">Done</button>
+        </div>
+    </div>
+
+    <!-- Sign In Modal -->
+    <div class="AuthModal-Overlay" id="auth-overlay"></div>
+    <div class="AuthModal" id="auth-modal">
+        <button class="AuthModal__close" id="auth-close">&times;</button>
+        <h2 class="AuthModal__title">Sign In for Kicora</h2>
+        <p class="AuthModal__subtitle">Welcome back. Let's pick up where you left off with your activities today</p>
+        
+        <form class="AuthModal__form">
+            <input type="email" class="AuthModal__input" placeholder="Email" required>
+            <input type="password" class="AuthModal__input" placeholder="Password" required>
+            <button type="submit" class="AuthModal__btn-submit">Sign In</button>
+        </form>
+    </div>
+
+    <!-- Sign Up Modal -->
+    <div class="AuthModal-Overlay" id="signup-overlay"></div>
+    <div class="AuthModal" id="signup-modal">
+        <button class="AuthModal__close" id="signup-close">&times;</button>
+        <h2 class="AuthModal__title">Sign up for Kicora</h2>
+        <p class="AuthModal__subtitle">Welcome back. Let's pick up where you left off with your activities today</p>
+        
+        <form class="AuthModal__form">
+            <input type="text" class="AuthModal__input" placeholder="Name" required>
+            <input type="email" class="AuthModal__input" placeholder="Email" required>
+            <input type="tel" class="AuthModal__input" placeholder="Phone number" required>
+            <input type="password" class="AuthModal__input" placeholder="Password" required>
+            <input type="password" class="AuthModal__input" placeholder="Confirm your password" required>
+            
+            <div class="AuthModal__checkbox-group">
+                <label class="AuthModal__checkbox-label">
+                    <input type="checkbox" required> I agree to the <a href="#">terms and conditions</a>
+                </label>
+                <label class="AuthModal__checkbox-label">
+                    <input type="checkbox"> Send me the latest deal alerts
+                </label>
+            </div>
+            
+            <button type="submit" class="AuthModal__btn-submit">Create account</button>
+        </form>
+    </div>
+
+    <script src="src/main.js"></script>
+</body>
+</html>

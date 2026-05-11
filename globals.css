@@ -1,0 +1,9 @@
+/* globals.css — Design token aliases (opsional, untuk referensi cepat) */
+/* File CSS utama ada di: src/style.css */
+
+:root {
+    --primary-purple: #2A5FFF;
+    --logo-purple:    #2A5FFF;
+    --accent-pink:    #2A5FFF;
+    --search-purple:  #2A5FFF;
+}

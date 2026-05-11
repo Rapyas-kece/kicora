@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kicora - Booking Lapangan Futsal</title>
+    <link rel="stylesheet" href="1.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Banner Atas -->
+    <div class="top-banner">
+        <p>Book your futsal court now and start the game!</p>
+        <button class="close-banner" aria-label="Close banner">×</button>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">Kicora</div>
+                <nav class="nav-buttons">
+                    <button class="btn-secondary">Sign Up</button>
+                    <button class="btn-primary">Sign In</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <!-- Background Silhouettes -->
+            <div class="hero-background">
+                <svg class="silhouette silhouette-1" viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M150,100 Q130,80 150,60 Q170,80 150,100 M150,100 L150,200 M150,200 Q130,220 120,250 L100,400 L80,550 M150,200 Q170,220 180,250 L200,400 L220,550 M150,150 L100,180 M150,150 L200,180" fill="#A5CEF5" opacity="0.6"/>
+                </svg>
+                <svg class="silhouette silhouette-2" viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M150,80 Q135,65 150,50 Q165,65 150,80 M150,80 L150,180 M150,180 Q135,200 130,230 L120,350 L110,500 M150,180 Q165,200 170,230 L180,350 L190,500 M150,140 L110,165 M150,140 L190,165" fill="#A5CEF5" opacity="0.6"/>
+                </svg>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line">Your Game Starts</span>
+                    <span class="title-line">With One Click</span>
+                </h1>
+
+                <!-- Search Form -->
+                <div class="search-box">
+                    <div class="search-field">
+                        <div class="field-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M3 9H21M9 21V9" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <select class="field-input">
+                            <option value="">Select Field</option>
+                            <option value="field-1">Lapangan A</option>
+                            <option value="field-2">Lapangan B</option>
+                            <option value="field-3">Lapangan C</option>
+                        </select>
+                    </div>
+
+                    <div class="search-field">
+                        <div class="field-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <input type="date" class="field-input" placeholder="Date">
+                    </div>
+
+                    <div class="search-field">
+                        <div class="field-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <input type="time" class="field-input" placeholder="Time">
+                    </div>
+
+                    <button class="search-button">Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Close banner functionality
+        document.querySelector('.close-banner').addEventListener('click', function() {
+            document.querySelector('.top-banner').style.display = 'none';
+        });
+
+        // Add entrance animations
+        window.addEventListener('load', function() {
+            document.querySelector('.hero-title').classList.add('animate-in');
+            setTimeout(() => {
+                document.querySelector('.search-box').classList.add('animate-in');
+            }, 300);
+        });
+    </script>
+</body>
+</html>
